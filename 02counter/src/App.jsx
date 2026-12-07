@@ -29,7 +29,7 @@ function App() {
 
 
   return (
-    <>
+    <div className="container">
 
       <h1>First Project woth React</h1>
 
@@ -47,7 +47,7 @@ function App() {
 
       <p>footer : {counter}</p>
 
-    </>
+    </div>
   )
 }
 
