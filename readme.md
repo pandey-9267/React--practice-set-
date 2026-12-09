@@ -42,3 +42,6 @@ npm run dev
 ```
 
 Check the `scripts` section in `package.json` to confirm the available command.
+
+
+FEW PROJECT BASED CONCEPT ARE ALSO MENTION
