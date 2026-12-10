@@ -45,7 +45,7 @@ Check the `scripts` section in `package.json` to confirm the available command.
 
 -------------------------------------------------------------------------------------------------------------
 
-## BG Changer Project
+## 01 BG Changer PROJECT
 
 The BG Changer project lets users change the page background color by selecting a color. It was built while learning React and Tailwind CSS.
 
