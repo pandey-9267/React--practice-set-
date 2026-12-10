@@ -42,3 +42,35 @@ npm run dev
 ```
 
 Check the `scripts` section in `package.json` to confirm the available command.
+
+-------------------------------------------------------------------------------------------------------------
+
+## BG Changer Project
+
+The BG Changer project lets users change the page background color by selecting a color. It was built while learning React and Tailwind CSS.
+
+https://github.com/pandey-9267/bg-changer
+
+### Features
+
+- Change the full-page background using color buttons
+- Smooth background color transitions
+- Responsive layout
+
+### Tech Stack
+
+- React
+- Vite
+- Tailwind CSS
+- JavaScript
+
+### Run the Project
+
+From the project folder, install dependencies and start the Vite development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL shown in the terminal.
