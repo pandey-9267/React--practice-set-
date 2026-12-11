@@ -74,3 +74,36 @@ npm run dev
 ```
 
 Open the local URL shown in the terminal.
+
+-------------------------------------------------------------------------------------------------------------
+
+## 02 Password Generator PROJECT
+
+The Password Generator project lets users create secure passwords by choosing a length and optionally adding numbers or special characters. It was built while learning React and Tailwind CSS.
+
+https://github.com/pandey-9267/password-Generator
+
+### Features
+
+- Generate passwords between 6 and 27 characters
+- Optionally include numbers
+- Optionally include special characters
+- Copy the generated password with one click
+
+### Tech Stack
+
+- React
+- Vite
+- Tailwind CSS
+- JavaScript
+
+### Run the Project
+
+From the project folder, install dependencies and start the Vite development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL shown in the terminal.
