@@ -110,7 +110,7 @@ Open the local URL shown in the terminal.
 
 -------------------------------------------------------------------------------------------------------------
 
-# Currency Converter
+#  03 Currency Converter
 
 A currency conversion app built with React, Vite, and Tailwind CSS. Select a source and target currency, enter an amount, and convert it using exchange-rate data fetched from a public API.
 
@@ -192,3 +192,235 @@ currencyConverter/
 
 This project was created as a React and Tailwind CSS learning exercise. It demonstrates React state and effects, reusable components, a custom hook for fetching data, and styling an interactive interface with Tailwind CSS.
 
+-------------------------------------------------------------------------------------------------------------
+
+# React Router Project
+
+A React and Tailwind CSS learning project that demonstrates client-side routing, nested layouts, active navigation links, dynamic URL parameters, and route data loaders.
+
+## Features
+
+- Navigation between Home, About, Contact, and GitHub pages
+- Shared header and footer layout
+- Nested routes rendered through `Outlet`
+- Active navigation styling with `NavLink`
+- Dynamic user routes using URL parameters
+- GitHub data loading with a React Router loader
+- Responsive Tailwind CSS interface
+
+## Tech Stack
+
+- React 19
+- React Router
+- Vite
+- Tailwind CSS
+- JavaScript
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+cd "07reactRouter"
+npm install
+```
+
+### Run the Project
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in the terminal, usually `http://localhost:5173`.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Routes
+
+| URL | Component | Purpose |
+| --- | --- | --- |
+| `/` | `Home` | Home page |
+| `/about` | `About` | About page |
+| `/contact` | `Contact` | Contact page |
+| `/user/:userid` | `User` | Displays a dynamic user ID |
+| `/github` | `Github` | Displays GitHub profile data |
+
+Example dynamic URL:
+
+```text
+/user/abhishek
+```
+
+## React Router Concepts Learned
+
+### 1. Browser Router
+
+`createBrowserRouter` creates a router that uses browser URL paths.
+
+```jsx
+import { createBrowserRouter, RouterProvider } from 'react-router'
+
+const router = createBrowserRouter(
+  // Routes
+)
+
+<RouterProvider router={router} />
+```
+
+### 2. Defining Routes with JSX
+
+`createRoutesFromElements` and `Route` let routes be declared using JSX.
+
+```jsx
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  RouterProvider
+} from 'react-router'
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path="/" element={<Layout />}>
+      <Route path="" element={<Home />} />
+      <Route path="about" element={<About />} />
+      <Route path="contact" element={<Contact />} />
+    </Route>
+  )
+)
+```
+
+### 3. Nested Routes and Layout
+
+The `Layout` route contains the shared `Header` and `Footer`. The `Outlet` component renders the page component belonging to the current child route.
+
+```jsx
+import Header from './components/Header/Header'
+import Footer from './components/Footer/Footer'
+import { Outlet } from 'react-router'
+
+function Layout() {
+  return (
+    <>
+      <Header />
+      <Outlet />
+      <Footer />
+    </>
+  )
+}
+```
+
+### 4. Link Navigation
+
+`Link` changes routes without performing a full page reload.
+
+```jsx
+import { Link } from 'react-router'
+
+<Link to="/about">About</Link>
+```
+
+### 5. Active Navigation with NavLink
+
+`NavLink` provides an `isActive` value that can be used to apply styles to the selected navigation item.
+
+```jsx
+import { NavLink } from 'react-router'
+
+<NavLink
+  to="/about"
+  className={({ isActive }) =>
+    isActive ? 'text-orange-700' : 'text-gray-700'
+  }
+>
+  About
+</NavLink>
+```
+
+### 6. Dynamic Route Parameters
+
+A route parameter is declared with a colon. `useParams` reads its value inside the component.
+
+```jsx
+<Route path="user/:userid" element={<User />} />
+```
+
+```jsx
+import { useParams } from 'react-router'
+
+function User() {
+  const { userid } = useParams()
+
+  return <h1>User {userid}</h1>
+}
+```
+
+### 7. Data Loaders
+
+A route loader fetches data before the route component renders. `useLoaderData` makes the loaded data available to the component.
+
+```jsx
+<Route
+  path="github"
+  loader={githubInfoLoader}
+  element={<Github />}
+/>
+```
+
+```jsx
+import { useLoaderData } from 'react-router'
+
+export const githubInfoLoader = async () => {
+  const response = await fetch(
+    'https://api.github.com/users/pandey-9267'
+  )
+  return response.json()
+}
+
+function Github() {
+  const data = useLoaderData()
+  return <p>GitHub Followers: {data.followers}</p>
+}
+```
+
+The GitHub loader replaces the need for `useEffect` and local loading state for this route's initial API data.
+
+## Project Structure
+
+```text
+07reactRouter/
+├── src/
+│   ├── components/
+│   │   ├── About/
+│   │   ├── Contact/
+│   │   ├── Footer/
+│   │   ├── Github/
+│   │   ├── Header/
+│   │   ├── Home/
+│   │   ├── User/
+│   │   └── index.js
+│   ├── App.jsx
+│   ├── Layout.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Summary
+
+This project demonstrates how React Router creates a complete single-page application experience: routes control which component is visible, layouts keep shared UI consistent, navigation changes the URL without reloading the page, URL parameters provide dynamic content, and loaders fetch route data before rendering.
