@@ -1,7 +1,7 @@
 import Login from "./components/Login"
 import Profile from "./components/Profile"
 import UserContextProvider from "./context/UserContextProvider"
-import {Routes, Route } from 'react'
+import { Routes, Route } from 'react-router-dom'
 
 
 function App() {
@@ -12,7 +12,7 @@ function App() {
       {/* ////////////////////// */}
       <Routes>
         <Route path="/" element={<Login />}/>
-        <Route path="/" element={<Profile />}/>
+        <Route path="/profile" element={<Profile />}/>
       </Routes>
     </UserContextProvider>
   )

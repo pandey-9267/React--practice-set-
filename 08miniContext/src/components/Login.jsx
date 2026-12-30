@@ -1,10 +1,12 @@
 import { useState, useContext, } from 'react';
 import UserContext from '../context/UserContext';
+import { useNavigate } from 'react-router-dom'
 
 function Login() {
 
     const [username, setUsername] = useState('')
     const [password, setpassword] = useState('')
+    const navigate = useNavigate()
     ////////////////////////////////////////////
     const [userID, setUserId] = useState("")
 
@@ -13,9 +15,9 @@ function Login() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        ////
+                                       ////
         setUser({ username, password, userID })
-
+        /////////////////////////////////////
         /////////////////////
         navigate('/profile')
     }
