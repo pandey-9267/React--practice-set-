@@ -1,6 +1,7 @@
 import Login from "./components/Login"
 import Profile from "./components/Profile"
 import UserContextProvider from "./context/UserContextProvider"
+import {Routes, Route } from 'react'
 
 
 function App() {
@@ -8,9 +9,11 @@ function App() {
 
   return (
     <UserContextProvider>
-      <h1>Nancy</h1>
-      <Login />
-      <Profile />
+      {/* ////////////////////// */}
+      <Routes>
+        <Route path="/" element={<Login />}/>
+        <Route path="/" element={<Profile />}/>
+      </Routes>
     </UserContextProvider>
   )
 }
