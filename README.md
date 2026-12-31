@@ -424,3 +424,142 @@ The GitHub loader replaces the need for `useEffect` and local loading state for 
 ## Summary
 
 This project demonstrates how React Router creates a complete single-page application experience: routes control which component is visible, layouts keep shared UI consistent, navigation changes the URL without reloading the page, URL parameters provide dynamic content, and loaders fetch route data before rendering.
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+# 08 Mini Context API Project
+
+A React learning project that demonstrates how to share data between components using the React Context API and navigate between separate pages using React Router.
+
+## Features
+
+- Share user data between components without prop drilling.
+- Manage shared user information using Context API.
+- Create a Login page with username, password, and user ID inputs.
+- Navigate from the Login page to the Profile page after submitting details.
+- Display user information on the Profile page using shared Context data.
+- Handle direct access to the Profile page when no user is logged in.
+- Navigate between Login and Profile pages without reloading the application.
+
+## Tech Stack
+
+- React
+- React Router
+- Vite
+- JavaScript
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+cd "08miniContext"
+npm install
+```
+
+### Run the Project
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in the terminal, usually `http://localhost:5173`.
+
+## React Concepts Learned
+
+### 1. Context API
+
+The Context API allows components to share data without passing props through every intermediate component.
+
+```jsx
+import React from 'react'
+
+const UserContext = React.createContext()
+
+export default UserContext
+```
+
+### 2. Context Provider
+
+A Provider makes shared data available to all its child components through the `value` prop.
+
+```jsx
+const [user, setUser] = React.useState(null)
+
+<UserContext.Provider value={{ user, setUser }}>
+  {children}
+</UserContext.Provider>
+```
+
+### 3. useContext Hook
+
+The `useContext` hook allows a component to access data provided by the nearest matching Context Provider.
+
+```jsx
+const { user, setUser } = useContext(UserContext)
+```
+
+### 4. Updating Shared State
+
+The Login component updates shared user information using the `setUser` function.
+
+```jsx
+setUser({ username, password, userID })
+```
+
+The Profile component can then access the updated information through Context.
+
+### 5. React Router Navigation
+
+`BrowserRouter` enables client-side routing, while `Routes` and `Route` define which component should render for a particular URL.
+
+```jsx
+<BrowserRouter>
+  <Routes>
+    <Route path="/" element={<Login />} />
+    <Route path="/profile" element={<Profile />} />
+  </Routes>
+</BrowserRouter>
+```
+
+### 6. Programmatic Navigation with useNavigate
+
+The `useNavigate` hook allows navigation to another route using JavaScript.
+
+```jsx
+const navigate = useNavigate()
+
+navigate('/profile')
+```
+
+## Project Structure
+
+```text
+08miniContext/
+├── src/
+│   ├── components/
+│   │   ├── Login.jsx
+│   │   └── Profile.jsx
+│   ├── context/
+│   │   ├── UserContext.js
+│   │   └── UserContextProvider.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## Summary
+
+This project demonstrates how the React Context API and React Router work together. Context API manages and shares user data across components, while React Router handles navigation between separate pages. It provides practical experience with `createContext`, Context Provider, `useContext`, shared state management, `BrowserRouter`, `Routes`, `Route`, and `useNavigate`.
+
+**Note:** This is a learning project demonstrating client-side state sharing and navigation, not a production authentication system.
